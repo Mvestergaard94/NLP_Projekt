@@ -1,0 +1,195 @@
+# Configuration file for Mental Health Detection Project (SWMH Dataset)
+# All hyperparameters and settings in one place
+
+# Model Configuration
+models:
+  # Baseline models for initial comparison
+  baseline:
+    - "bert-base-uncased"
+    - "roberta-base"
+  
+  # BERT model variants for size comparison
+  comparison:
+    bert:
+      - "prajjwal1/bert-tiny"        # 4.4M parameters
+      - "prajjwal1/bert-small"       # 29M parameters
+      - "bert-base-uncased"          # 110M parameters
+      # Uncomment if you have powerful GPU:
+      # - "bert-large-uncased"       # 340M parameters
+    
+    roberta:
+      - "distilroberta-base"         # 82M parameters
+      - "roberta-base"               # 125M parameters
+      # Uncomment if you have powerful GPU:
+      # - "roberta-large"            # 355M parameters
+
+# Training Configuration
+training:
+  # Number of training epochs
+  num_epochs: 3
+  
+  # Batch size per device (reduce if out of memory)
+  batch_size: 16
+  
+  # Learning rate for AdamW optimizer
+  learning_rate: 0.00002
+  
+  # Weight decay for regularization
+  weight_decay: 0.01
+  
+  # Number of warmup steps for learning rate scheduler
+  warmup_steps: 500
+  
+  # Maximum sequence length for tokenization
+  max_length: 128
+  
+  # Random seed for reproducibility
+  seed: 42
+  
+  # Use mixed precision training (faster on GPU, requires CUDA)
+  fp16: true
+  
+  # Early stopping patience (epochs without improvement)
+  early_stopping_patience: 3
+
+# Dataset Configuration
+dataset:
+  # HuggingFace dataset name
+  name: "AIMH/SWMH"
+  
+  # Column names in the dataset
+  text_column: "text"
+  label_column: "label"
+  
+  # Data split (what to load from HuggingFace)
+  train_split: "train"
+  
+  # Note: SWMH already has train/validation/test splits, so we use them directly
+  # These are only used if we need to split a single dataset
+  test_size: 0.15
+  validation_size: 0.15
+  
+  # For quick testing, set a sample size (null = use full dataset)
+  # sample_size: 1000  # Uncomment for quick testing
+  sample_size: null
+
+# Directory Paths
+paths:
+  # Base directories
+  data_dir: "data/raw"
+  models_dir: "models"
+  results_dir: "results"
+  
+  # Subdirectories
+  figures_dir: "results/figures"
+  metrics_dir: "results/metrics"
+  shap_dir: "results/shap_explanations"
+
+# Evaluation Configuration
+evaluation:
+  # Mental health category groupings for analysis
+  # SWMH dataset labels: self.Anxiety, self.bipolar, self.depression, self.offmychest, self.SuicideWatch
+  # Each label is kept separate - grouping can be done post-hoc if needed
+  emotion_groups:
+    anxiety:
+      - "self.Anxiety"
+    bipolar:
+      - "self.bipolar"
+    depression:
+      - "self.depression"
+    suicide_watch:
+      - "self.SuicideWatch"
+    off_my_chest:
+      - "self.offmychest"
+  
+  # SHAP analysis settings
+  shap:
+    # Number of background samples for SHAP explainer
+    background_samples: 100
+    
+    # Number of examples to analyze per class
+    samples_per_class: 10
+  
+  # Confusion matrix settings
+  confusion_matrix:
+    normalize: true
+    figsize: [10, 8]
+
+# Visualization Settings
+visualization:
+  # General plot settings
+  figure_dpi: 300
+  style: "whitegrid"
+  
+  # Color schemes
+  colors:
+    bert: "blue"
+    roberta: "red"
+    positive: "green"
+    negative: "red"
+    neutral: "gray"
+
+# Logging Configuration
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"
+  
+  # TensorBoard logging
+  tensorboard: true
+  
+  # Console logging
+  console: true
+
+# Computational Resources
+resources:
+  # Number of CPU workers for data loading
+  num_workers: 4
+  
+  # Pin memory for faster GPU transfer
+  pin_memory: true
+  
+  # GPU device IDs (if multiple GPUs available)
+  # device_ids: [0, 1]
+
+# Weights & Biases Experiment Tracking
+wandb:
+  # Enable W&B tracking
+  enabled: true
+  
+  # Your W&B project name (should match your W&B dashboard)
+  project: "emotion-detection-nlp"
+  
+  # Your W&B team/entity name (from your screenshot: "NLPSDU")
+  entity: "NLPSDU"
+  
+  # Run name prefix (will be: prefix-model-timestamp)
+  run_name_prefix: "emotion"
+  
+  # Tags for organizing runs
+  tags: ["bert", "roberta", "emotion-detection", "ai509"]
+  
+  # What to log
+  log_model: true           # Save model checkpoints to W&B
+  log_gradients: false      # Log gradient histograms (expensive)
+  log_predictions: true     # Log prediction samples
+  log_confusion_matrix: true  # Log confusion matrices
+  
+  # How often to log (steps)
+  log_frequency: 100
+
+# Advanced Settings
+advanced:
+  # Gradient accumulation steps (if batch size too large for memory)
+  gradient_accumulation_steps: 1
+  
+  # Maximum gradient norm for clipping
+  max_grad_norm: 1.0
+  
+  # Save model every N steps (null = save at end of epoch)
+  save_steps: null
+  
+  # Evaluation during training frequency
+  eval_steps: 500
+  
+  # Keep only N best checkpoints
+  save_total_limit: 2

@@ -1,0 +1,11 @@
+true_emotion,predicted_emotion,count,percentage_of_true
+self.SuicideWatch,self.depression,573,28.39444995044599
+self.depression,self.SuicideWatch,479,12.692103868574456
+self.offmychest,self.depression,405,24.007113218731476
+self.depression,self.offmychest,291,7.710651828298887
+self.depression,self.Anxiety,246,6.518282988871224
+self.bipolar,self.depression,206,13.797722705961151
+self.Anxiety,self.depression,206,10.779696493982208
+self.depression,self.bipolar,125,3.3121356650768417
+self.SuicideWatch,self.offmychest,119,5.896927651139743
+self.bipolar,self.Anxiety,117,7.83657066309444

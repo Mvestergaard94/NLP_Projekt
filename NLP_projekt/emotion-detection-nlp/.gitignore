@@ -1,0 +1,132 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Spyder
+.spyderproject
+.spyproject
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# Data (too large for git)
+data/raw/*
+!data/.gitkeep
+data/*.csv
+data/*.json
+data/*.txt
+
+# Models (too large for git)
+models/*
+!models/.gitkeep
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Results (regeneratable)
+results/figures/*
+results/metrics/*
+results/shap_explanations/*
+!results/.gitkeep
+!results/figures/.gitkeep
+!results/metrics/.gitkeep
+!results/shap_explanations/.gitkeep
+
+# TensorBoard logs
+runs/
+logs/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# Backup files
+*.bak
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Cache
+.cache/
+*.cache
+
+# pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Weights & Biases
+wandb/
+
+# HuggingFace cache (optional - comment out if you want to keep cache)
+~/.cache/huggingface/
+
+# Large checkpoint files
+checkpoint-*/

@@ -1,0 +1,11 @@
+                   precision    recall  f1-score   support
+
+     self.Anxiety     0.7510    0.8127    0.7806      1911
+self.SuicideWatch     0.6661    0.6179    0.6411      2018
+     self.bipolar     0.8146    0.7301    0.7700      1493
+  self.depression     0.6545    0.6977    0.6754      3774
+  self.offmychest     0.6631    0.6218    0.6418      1687
+
+         accuracy                         0.6958     10883
+        macro avg     0.7099    0.6960    0.7018     10883
+     weighted avg     0.6969    0.6958    0.6953     10883
